@@ -1,0 +1,28 @@
+# cmake build directory
+/build/
+/cmake-build-*/
+
+#cmake generated files 
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# compiled files 
+*.o
+*.a
+*.so
+*.out
+
+#IDE
+.idea/
+
+
+
+#OS
+.DS_Store
+
+# cache directories
+.cache/
+**/.cache/
+
