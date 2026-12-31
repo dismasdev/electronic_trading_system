@@ -5,7 +5,7 @@
 
 namespace hft::assertions{
 
-inline void ASSERT(bool cond,std::string_view msg) noexcept{
+inline void hft_assert(bool cond,std::string_view msg) noexcept{
     if(!cond) [[unlikely]]{
         std::cerr << msg << '\n';
         std::exit(EXIT_FAILURE);

@@ -37,7 +37,7 @@ int main()
     std::cout << "\n=== Experiment 2: Reuse first slot ===\n";
 
     // Save the address before ending order1's lifetime.
-    void* first_slot = static_cast<void*>(order1);
+    const void* first_slot = static_cast<const void*>(order1);
 
     pool.deallocate(order1);
 
@@ -56,8 +56,7 @@ int main()
 
     std::cout << "\n=== Experiment 3: Reuse the same slot again ===\n";
 
-    void* second_slot = static_cast<void*>(order3);
-
+    const void* second_slot = static_cast<const void*>(order3);
     pool.deallocate(order3);
 
     Order* order4 = pool.allocate(104, 153.00, 40);

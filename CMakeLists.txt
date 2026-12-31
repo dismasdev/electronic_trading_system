@@ -94,7 +94,8 @@ if(ipo_supported)
     )
 endif()
 
-
+include(cmake/StaticAnalysis.cmake)
+setup_static_analysis(lib src tests benchmarks examples)
 
 
 

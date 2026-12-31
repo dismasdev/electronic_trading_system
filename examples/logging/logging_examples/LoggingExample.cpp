@@ -5,8 +5,8 @@ int main(int,char**){
     unsigned long ul = 65;
     float f = 3.4;
     double d = 34.56;
-    const char* s = "test C-str";
-    std::string s1 = "test text";
+    const char* s = " C-str";
+    std::string s1 = " text";
     hft::logging::Logger logger("example.log");
     logger.log("logging a char:% an int: % and an unsigned: % \n",c,i,ul);
     logger.log("Logging a float:% and a double:%\n", f, d);

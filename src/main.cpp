@@ -8,7 +8,7 @@ auto dummyFunction(int a, int b,bool sleep)
     cout << "dummyFunction(" << a << ","<<b<<")\n";
     cout<<"dummyFunction output = "<< a+b<<'\n';
     if(sleep){
-        cout<< "dummyFunction sleeping ..." << endl;
+        cout<< "dummyFunction sleeping ..." << '\n';
         using namespace chrono_literals;
         this_thread::sleep_for(5s);
 

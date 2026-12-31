@@ -3,6 +3,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstring>
+#include <memory>
 #include <string.h>
 #include <fstream>
 #include <cstdio>
@@ -51,7 +52,7 @@ namespace hft::logging {
                 std::ofstream file_;
                 hft::lf_queue::LF_Queue<LogElement>queue;
                 std::atomic<bool> running_ = {true};
-                std::thread *logger_thread_ = nullptr;
+               std::unique_ptr<std::thread>logger_thread_;
            public:
                 auto flushQueue() noexcept {
                     while (running_) {
@@ -98,9 +99,9 @@ namespace hft::logging {
 
                 explicit Logger(const std::string& file_name) : file_name_(file_name),queue(LOG_QUEUE_SIZE){
                     file_.open(file_name);
-                    hft::assertions::ASSERT(file_.is_open(), "Could not open log file: " + file_name);
-                    logger_thread_ = hft::thread_pool::createAndStartThread(-1,"common/Logger",[this](){flushQueue();}).get();
-                    hft::assertions::ASSERT(logger_thread_ != nullptr, "Failed to start Logger thread.");
+                    hft::assertions::hft_assert(file_.is_open(), "Could not open log file: " + file_name);
+                    logger_thread_ = hft::thread_pool::createAndStartThread(-1,"common/Logger",[this](){flushQueue();});
+                    hft::assertions::hft_assert(logger_thread_ != nullptr, "Failed to start Logger thread.");
                 }
 
                 

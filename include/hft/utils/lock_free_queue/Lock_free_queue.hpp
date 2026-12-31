@@ -17,7 +17,7 @@ namespace hft::lf_queue{
           std::atomic<size_t>next_read_index = {0};
           std::atomic<size_t> num_elements = {0};
         public:
-        LF_Queue(std::size_t num_elems) : container(num_elems){}
+        explicit LF_Queue(std::size_t num_elems) : container(num_elems){}
         LF_Queue() = delete;
         LF_Queue(const LF_Queue&) =delete;
         LF_Queue(LF_Queue&&) =delete;
@@ -39,14 +39,17 @@ namespace hft::lf_queue{
         }
 
         auto updateReadIndex()noexcept{
-             next_read_index = (next_read_index + 1) % container.size();
-             if(num_elements != 0)
-             {
-                hft::assertions::FATAL("Read an invalid element in: " + std::to_string(pthread_self()));
-                num_elements --;
-                
-             }
-        }
+             if (num_elements.load(std::memory_order_relaxed) == 0) {
+                 hft::assertions::FATAL("Attempted to read from an empty queue");
+               return;
+            }
+
+            next_read_index.store(
+                  (next_read_index.load(std::memory_order_relaxed) + 1) % container.size(),std::memory_order_relaxed
+                );
+
+            num_elements.fetch_sub(1, std::memory_order_relaxed);
+            }
 
         auto size()const noexcept {
           return num_elements.load(); 

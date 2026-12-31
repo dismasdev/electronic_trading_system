@@ -27,10 +27,9 @@ int main()
     // Allocate and construct two Order objects.
     Order* order1 = pool.allocate(101, 150.50, 10);
     Order* order2 = pool.allocate(102, 151.25, 20);
-    Order* order3 = pool.allocate(103, 152.00, 30);
+    static_cast<void>(pool.allocate(103, 152.00, 30));
     pool.deallocate(order2);
-    Order* order4 = pool.allocate(104, 153.00, 40);
-    
+    static_cast<void>(pool.allocate(104, 153.00, 40));
     
     
 
