@@ -1,6 +1,7 @@
 # cmake build directory
 /build/
 /cmake-build-*/
+/build-clang
 
 #cmake generated files 
 CMakeFiles/
