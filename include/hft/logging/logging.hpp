@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <cstring>
 #include <memory>
-#include <string.h>
+#include <cstring>
 #include <fstream>
 #include <cstdio>
 #include <string>
@@ -17,7 +17,7 @@
 
 
 namespace hft::logging {
-     constexpr size_t LOG_QUEUE_SIZE = 8 * 1024 *1024;
+     constexpr size_t LOG_QUEUE_SIZE = static_cast<const size_t>(8 * 1024 *1024);
      enum class LogType : int8_t {
         CHAR = 0,
         INTEGER = 1,
@@ -129,7 +129,7 @@ namespace hft::logging {
                 }
                 
                 auto pushValue(const char value) noexcept {
-                    pushValue(LogElement{LogType::CHAR,{.c = value}});
+                    pushValue(LogElement{.type_=LogType::CHAR,.u_={.c = value}});
                 }
                 auto pushValue(const char* value )noexcept {
                     while (*value) {
@@ -145,20 +145,20 @@ namespace hft::logging {
 
                 auto pushValue(const int value) noexcept{
                     pushValue(LogElement{
-                          LogType::INTEGER,{.i = value}
+                          .type_=LogType::INTEGER,.u_={.i = value}
                     });
                 }
                 auto pushValue(const long value) noexcept {
                      pushValue(LogElement{
-                         LogType::LONG_INTEGER,
-                         {
+                         .type_=LogType::LONG_INTEGER,
+                         .u_={
                               .l = value
                          }
                      });
                 }
 
                 auto pushValue(const long long value) noexcept {
-                    pushValue(LogElement{LogType::LONG_LONG_INTEGER,{
+                    pushValue(LogElement{.type_=LogType::LONG_LONG_INTEGER,.u_={
                          .ll = value
                     }});
                 }
@@ -166,25 +166,25 @@ namespace hft::logging {
 
                 auto pushValue(const unsigned value)noexcept{
                     pushValue(LogElement{
-                         LogType::UNSIGNED_INTEGER,
-                         {.u = value}
+                         .type_=LogType::UNSIGNED_INTEGER,
+                         .u_={.u = value}
                     });
                 }
 
                auto pushValue(const unsigned long value) noexcept {
                 pushValue(LogElement{
-                    LogType::UNSIGNED_LONG_INTEGER,
-                              {.ul = value}});
+                    .type_=LogType::UNSIGNED_LONG_INTEGER,
+                              .u_={.ul = value}});
                }
              auto pushValue(const unsigned long long value) noexcept {
-                pushValue(LogElement{LogType::UNSIGNED_LONG_LONG_INTEGER,
-                                      {.ull = value}});
+                pushValue(LogElement{ .type_=LogType::UNSIGNED_LONG_LONG_INTEGER,
+                                      .u_={.ull = value}});
              }
             auto pushValue(const float value) noexcept {
-               pushValue(LogElement{LogType::FLOAT, {.f = value}});
+               pushValue(LogElement{.type_=LogType::FLOAT, .u_={.f = value}});
              }
             auto pushValue(const double value) noexcept {
-               pushValue(LogElement{LogType::DOUBLE, {.d = value}});
+               pushValue(LogElement{.type_=LogType::DOUBLE, .u_={.d = value}});
              }
 
              template<typename T,typename ... A>
